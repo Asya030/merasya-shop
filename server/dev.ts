@@ -19,4 +19,16 @@ app.post('/api/checkout', async (req, res) => {
 });
 
 const PORT = Number(process.env.API_PORT) || 4242;
-app.listen(PORT, () => console.log(`API läuft auf http://localhost:${PORT}`));
+const server = app.listen(PORT, () => console.log(`API läuft auf http://localhost:${PORT}`));
+
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(
+      `\n⚠  Port ${PORT} ist schon belegt – wahrscheinlich läuft der Shop noch in einem anderen Terminal.\n` +
+        `   Dort mit Strg+C stoppen, oder in PowerShell alle Node-Prozesse beenden:\n` +
+        `   Get-Process node | Stop-Process -Force\n`,
+    );
+    process.exit(1);
+  }
+  throw err;
+});
