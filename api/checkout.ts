@@ -1,6 +1,10 @@
 // Serverless-Funktion für Vercel: POST /api/checkout
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createCheckoutSession, toErrorResponse } from '../server/checkout.js';
+
+// Minimale Typen statt des großen @vercel/node-Pakets
+type VercelRequest = IncomingMessage & { body?: unknown };
+type VercelResponse = ServerResponse & { status: (code: number) => VercelResponse; json: (body: unknown) => VercelResponse };
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
