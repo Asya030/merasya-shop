@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Merasya – handgemachter Perlenschmuck, gehäkelte Taschen, gestrickte Socken und Mützen aus Berlin." />
+    <meta name="theme-color" content="#0a4d8c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Gespeichertes Theme sofort setzen, damit die Seite nicht kurz im falschen Modus aufblitzt
+      try {
+        var t = localStorage.getItem('merasya-theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>Merasya – Handgemacht in Berlin</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

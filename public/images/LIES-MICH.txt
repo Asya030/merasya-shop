@@ -1,0 +1,6 @@
+Hier kommen deine Produktfotos rein.
+
+Dateinamen müssen zu den Einträgen in src/data/products.ts (Feld "images") passen,
+z. B. kette-meeresglas-1.jpg. Empfohlen: quadratisch, mind. 1200 × 1200 px, JPG oder WebP, unter 300 KB.
+
+Solange ein Foto fehlt, zeigt der Shop automatisch eine gezeichnete Illustration.
